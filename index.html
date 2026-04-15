@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenAI Developer Roadmap - Tracker</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; background: #f0f2f5; color: #1c1e21; }
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-bottom: 24px; border-top: 5px solid #3498db; }
+        h1 { color: #2c3e50; text-align: center; margin-bottom: 30px; }
+        h2 { color: #3498db; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .task { display: flex; align-items: center; margin: 15px 0; padding: 8px; border-radius: 6px; transition: background 0.2s; }
+        .task:hover { background: #f8f9fa; }
+        .task input { margin-right: 15px; width: 20px; height: 20px; cursor: pointer; }
+        .completed { text-decoration: line-through; color: #8e959b; font-style: italic; }
+        .exercise { background: #fff9db; padding: 15px; border-left: 5px solid #f1c40f; margin-top: 15px; border-radius: 4px; font-size: 0.95em; }
+        code { background: #e9ecef; padding: 2px 6px; border-radius: 4px; font-family: 'Courier New', Courier, monospace; font-weight: bold; }
+        .status-msg { text-align: center; font-size: 0.9em; color: #27ae60; font-weight: bold; height: 20px; }
+    </style>
+</head>
+<body>
+
+    <h1>🚀 GenAI Developer Roadmap</h1>
+    <p id="status" class="status-msg"></p>
+
+    <div class="card">
+        <h2>Phase 1: The Orchestration Layer</h2>
+        <div class="task">
+            <input type="checkbox" id="task1" onchange="updateUI(this)">
+            <label for="task1">Understand <strong>Chains</strong> (Sequencing AI tasks)</label>
+        </div>
+        <div class="task">
+            <input type="checkbox" id="task2" onchange="updateUI(this)">
+            <label for="task2">Implement <strong>Conversation Memory</strong></label>
+        </div>
+        <div class="task">
+            <input type="checkbox" id="task3" onchange="updateUI(this)">
+            <label for="task3">Build your first <strong>AI Agent</strong> with Tools</label>
+        </div>
+
+        <div class="exercise">
+            <strong>🏋️ Practice:</strong> Create a Node.js script using <code>LangChain.js</code> that takes a "Mood" as input and returns a recommended playlist name and 3 song titles.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Phase 2: Data & Retrieval (RAG)</h2>
+        <div class="task">
+            <input type="checkbox" id="task4" onchange="updateUI(this)">
+            <label for="task4">Learn about <strong>Embeddings</strong> & Vector math</label>
+        </div>
+        <div class="task">
+            <input type="checkbox" id="task5" onchange="updateUI(this)">
+            <label for="task5">Set up a <strong>Vector Database</strong> (Pinecone/Milvus)</label>
+        </div>
+        <div class="exercise">
+            <strong>🏋️ Practice:</strong> Write a script to convert a sentence into a vector (array of numbers) using an OpenAI or HuggingFace embedding model.
+        </div>
+    </div>
+
+    <script>
+        // Load data when page opens
+        window.onload = function() {
+            const savedData = localStorage.getItem('genai_progress');
+            if (savedData) {
+                const progress = JSON.parse(savedData);
+                Object.keys(progress).forEach(id => {
+                    const checkbox = document.getElementById(id);
+                    if (checkbox) {
+                        checkbox.checked = progress[id];
+                        if (checkbox.checked) {
+                            checkbox.nextElementSibling.classList.add('completed');
+                        }
+                    }
+                });
+            }
+        };
+
+        // Main function to handle UI changes and saving
+        function updateUI(checkbox) {
+            const label = checkbox.nextElementSibling;
+            
+            // Toggle the strikethrough class
+            if (checkbox.checked) {
+                label.classList.add('completed');
+            } else {
+                label.classList.remove('completed');
+            }
+
+            saveProgress();
+        }
+
+        // Save state of all checkboxes to LocalStorage
+        function saveProgress() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const progress = {};
+            
+            checkboxes.forEach(cb => {
+                progress[cb.id] = cb.checked;
+            });
+
+            localStorage.setItem('genai_progress', JSON.stringify(progress));
+            
+            // Quick visual confirmation
+            const status = document.getElementById('status');
+            status.innerText = "Progress auto-saved! ✅";
+            setTimeout(() => { status.innerText = ""; }, 2000);
+        }
+    </script>
+</body>
+</html>
